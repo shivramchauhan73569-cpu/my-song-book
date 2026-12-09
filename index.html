@@ -3,25 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Song Book - अपनी धुन, अपने शब्द</title>
+  <title>Songbook - अपनी धुन, अपने शब्द</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
+      padding: 16px;
       background: #0f1117;
       color: #f3f4f6;
-      padding: 16px;
     }
-    .container { max-width: 720px; margin: 0 auto; }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
     .header {
       background: #181b24;
-      padding: 16px;
-      border-radius: 12px;
       border: 1px solid #2a2f3d;
-      margin-bottom: 16px;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .header h1 { margin: 0 0 4px; font-size: 22px; color: #ffffff; }
-    .header p { margin: 0; color: #9ca3af; font-size: 13px; }
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      color: #ffffff;
+    }
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      color: #9ca3af;
+    }
     .card {
       background: #181b24;
       border: 1px solid #2a2f3d;
@@ -29,7 +40,25 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    label { display: block; font-weight: 600; margin-bottom: 8px; color: #e5e7eb; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
     input[type="text"], textarea {
       width: 100%;
       background: #0f1117;
@@ -39,8 +68,16 @@
       padding: 10px;
       font-size: 15px;
     }
-    textarea { min-height: 90px; resize: vertical; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
     button {
       border: none;
       border-radius: 8px;
@@ -49,9 +86,15 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-primary { background: #10b981; color: #06281e; }
-    .btn-secondary { background: #2563eb; color: #ffffff; }
+    .btn-save { background: #10b981; color: #05261c; }
+    .btn-copy { background: #2563eb; color: #ffffff; }
     .btn-clear { background: #374151; color: #f9fafb; }
+    .status {
+      font-size: 13px;
+      color: #34d399;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
     .preview {
       background: #181b24;
       border: 1px solid #2a2f3d;
@@ -60,19 +103,18 @@
       white-space: pre-wrap;
       line-height: 1.6;
     }
-    .status { font-size: 13px; color: #34d399; margin-top: 8px; min-height: 18px; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <div class="header">
-      <h1>🎵 My Song Book</h1>
-      <p>अपनी धुन, अपने शब्द — मुखड़ा और अंतरा लिखें (ऑफ़लाइन सेव होता है)</p>
+      <h1>🎵 Songbook</h1>
+      <p>अपनी धुन, अपने शब्द — मुखड़ा और अंतरा लिखें (ब्राउज़र में सेव होता है)</p>
     </div>
 
     <div class="card">
-      <label for="songTitle">गाने का नाम</label>
-      <input id="songTitle" type="text" placeholder="जैसे: दिल की बात" />
+      <label for="title">गाने का नाम</label>
+      <input id="title" type="text" placeholder="जैसे: दिल की बात" />
     </div>
 
     <div class="card">
@@ -81,71 +123,85 @@
     </div>
 
     <div class="card">
-      <label for="antara1">अंतरा 1</label>
-      <textarea id="antara1" placeholder="यहाँ अंतरा 1 लिखें..."></textarea>
+      <label class="toggle-row" for="repeatMukhda">
+        <input id="repeatMukhda" type="checkbox" checked />
+        <span>हर अंतरे के बाद मुखड़ा अपने आप दोहराएं</span>
+      </label>
     </div>
 
     <div class="card">
-      <label for="antara2">अंतरा 2</label>
-      <textarea id="antara2" placeholder="यहाँ अंतरा 2 लिखें..."></textarea>
+      <label for="a1">अंतरा 1</label>
+      <textarea id="a1" placeholder="यहाँ अंतरा 1 लिखें..."></textarea>
     </div>
 
     <div class="card">
-      <label for="antara3">अंतरा 3</label>
-      <textarea id="antara3" placeholder="यहाँ अंतरा 3 लिखें..."></textarea>
+      <label for="a2">अंतरा 2</label>
+      <textarea id="a2" placeholder="यहाँ अंतरा 2 लिखें..."></textarea>
     </div>
 
     <div class="card">
-      <label for="antara4">अंतरा 4</label>
-      <textarea id="antara4" placeholder="यहाँ अंतरा 4 लिखें..."></textarea>
+      <label for="a3">अंतरा 3</label>
+      <textarea id="a3" placeholder="यहाँ अंतरा 3 लिखें..."></textarea>
     </div>
 
     <div class="card">
-      <label for="antara5">अंतरा 5</label>
-      <textarea id="antara5" placeholder="यहाँ अंतरा 5 लिखें..."></textarea>
+      <label for="a4">अंतरा 4</label>
+      <textarea id="a4" placeholder="यहाँ अंतरा 4 लिखें..."></textarea>
     </div>
 
-    <div class="actions">
-      <button class="btn-primary" type="button" onclick="saveSong()">सेव करें</button>
-      <button class="btn-secondary" type="button" onclick="copySong()">पूरा गाना कॉपी करें</button>
+    <div class="card">
+      <label for="a5">अंतरा 5</label>
+      <textarea id="a5" placeholder="यहाँ अंतरा 5 लिखें..."></textarea>
+    </div>
+
+    <div class="btns">
+      <button class="btn-save" type="button" onclick="saveSong()">सेव करें</button>
+      <button class="btn-copy" type="button" onclick="copySong()">पूरा गाना कॉपी करें</button>
       <button class="btn-clear" type="button" onclick="clearSong()">नया पेज</button>
     </div>
-    <div id="status" class="status"></div>
 
-    <div class="preview" id="previewBox">यहाँ आपका लिखा हुआ गाना दिखेगा...</div>
+    <div id="status" class="status"></div>
+    <div id="preview" class="preview">यहाँ आपका लिखा हुआ गाना दिखेगा...</div>
   </div>
 
   <script>
-    const fields = ["songTitle", "mukhda", "antara1", "antara2", "antara3", "antara4", "antara5"];
+    const fields = ["title", "mukhda", "a1", "a2", "a3", "a4", "a5"];
 
-    function buildLyricsText() {
-      const title = document.getElementById("songTitle").value.trim() || "बिना नाम का गाना";
+    function getSongText() {
+      const title = document.getElementById("title").value.trim() || "बिना नाम का गाना";
       const mukhda = document.getElementById("mukhda").value.trim();
-      let out = `🎶 ${title}\n`;
-      if (mukhda) out += `\n[मुखड़ा]\n${mukhda}\n`;
+      const repeatMukhda = document.getElementById("repeatMukhda").checked;
+      let text = `🎶 ${title}\n`;
+      if (mukhda) text += `\n[मुखड़ा]\n${mukhda}\n`;
       for (let i = 1; i <= 5; i++) {
-        const val = document.getElementById(`antara${i}`).value.trim();
-        if (val) out += `\n[अंतरा ${i}]\n${val}\n`;
+        const val = document.getElementById(`a${i}`).value.trim();
+        if (val) {
+          text += `\n[अंतरा ${i}]\n${val}\n`;
+          if (repeatMukhda && mukhda) {
+            text += `\n[मुखड़ा]\n${mukhda}\n`;
+          }
+        }
       }
-      return out.trim();
+      return text.trim();
     }
 
     function updatePreview() {
-      const text = buildLyricsText();
-      document.getElementById("previewBox").textContent = text || "यहाँ आपका लिखा हुआ गाना दिखेगा...";
+      const text = getSongText();
+      document.getElementById("preview").textContent = text || "यहाँ आपका लिखा हुआ गाना दिखेगा...";
     }
 
     function saveSong() {
       const data = {};
       fields.forEach(id => { data[id] = document.getElementById(id).value; });
-      localStorage.setItem("my_song_book_draft", JSON.stringify(data));
+      data.repeatMukhda = document.getElementById("repeatMukhda").checked;
+      localStorage.setItem("songbook_draft_v1", JSON.stringify(data));
       updatePreview();
       document.getElementById("status").textContent = "✓ गाना इस ब्राउज़र में सेव हो गया है।";
     }
 
     function copySong() {
       updatePreview();
-      const text = buildLyricsText();
+      const text = getSongText();
       navigator.clipboard.writeText(text).then(() => {
         document.getElementById("status").textContent = "✓ पूरा गाना कॉपी हो गया है।";
       }).catch(() => {
@@ -155,25 +211,29 @@
 
     function clearSong() {
       fields.forEach(id => { document.getElementById(id).value = ""; });
-      localStorage.removeItem("my_song_book_draft");
+      localStorage.removeItem("songbook_draft_v1");
       updatePreview();
       document.getElementById("status").textContent = "फ़ॉर्म साफ़ कर दिया गया है।";
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem("my_song_book_draft");
+      const saved = localStorage.getItem("songbook_draft_v1");
       if (saved) {
         try {
           const data = JSON.parse(saved);
           fields.forEach(id => {
             if (data[id]) document.getElementById(id).value = data[id];
           });
+          if (typeof data.repeatMukhda === "boolean") {
+            document.getElementById("repeatMukhda").checked = data.repeatMukhda;
+          }
         } catch (e) {}
       }
       updatePreview();
       fields.forEach(id => {
         document.getElementById(id).addEventListener("input", updatePreview);
       });
+      document.getElementById("repeatMukhda").addEventListener("change", updatePreview);
     });
   </script>
 </body>
